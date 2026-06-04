@@ -1,0 +1,79 @@
+{
+  "version": "1.0",
+  "plans": {
+    "intelligence": {
+      "description": "Includes Loyalty, Marketing + Analytics",
+      "fullDescription": "The Spoonity Intelligence plan is our most comprehensive offering. It includes all Loyalty and Marketing features plus advanced analytics. The base license fee is $3,000/month plus per-store connection fees. This plan includes 1 million transactions per month at no additional cost, with data processing fees for higher volumes. It includes comprehensive dashboards for customer analytics, loyalty segments, and cohort analysis.",
+      "name": "Spoonity Intelligence",
+      "base": 3000
+    }
+  },
+  "connection_fees": {
+    "description": "Per store fees based on total store count",
+    "tiers": [
+      { "max": 10, "min": 0, "price": 150 },
+      { "max": 25, "min": 11, "price": 135 },
+      { "max": 40, "min": 26, "price": 121.5 },
+    ]
+  },
+  "transaction_fees": {
+    "description": "Fees per transaction based on volume",
+    "tiers": [
+      { "max": 5000, "min": 0, "rate": 0.005 },
+      { "rate": 0.003, "min": 5001, "max": 50000 },
+      { "max": 999999999, "min": 50001, "rate": 0.002 }
+    ]
+  },
+  "marketing_email_fees": {
+    "base_fee": 500,
+    "description": "Fees for marketing emails",
+    "push_notification_rate": 0.001,
+    "tiers": [
+      { "hasBaseFee": false, "volumeCost": 0, "threshold": 100000, "rate": 0, "totalCost": 0 },
+      { "hasBaseFee": true, "volumeCost": 250, "threshold": 250000, "rate": 0.001, "totalCost": 750 },
+      { "hasBaseFee": true, "volumeCost": 1800, "threshold": 2500000, "rate": 0.0005, "totalCost": 3050 }
+    ]
+  },
+  "sms_rates": {
+    "Honduras": 0.13928,
+    "Argentina": 0.07967,
+    "Nicaragua": 0.12813
+  },
+  "whatsapp_rates": {
+    "country_rates": {
+      "Argentina": { "otp": 0.04, "utility": 0.06, "marketing": 0.09, "marketTicket": 0.0469 },
+      "Brazil": { "marketing": 0.09, "otp": 0.04, "utility": 0.02, "marketTicket": 0.0138 }
+    },
+    "country_mappings": {
+      "Costa Rica": "Rest of Latin America",
+      "Ecuador": "Rest of Latin America",
+      "Honduras": "Rest of Latin America"
+    },
+    "store_fee_tiers": [
+      { "rate": 9, "base": 0, "max": 10 },
+      { "rate": 8.1, "base": 90, "prevCount": 10, "max": 80 },
+      { "rate": 7.2, "base": 657, "prevCount": 80, "max": 149 },
+      { "max": 99999, "rate": 6.3, "prevCount": 149, "base": 1153.8 }
+    ],
+    "base_fee": 630
+  },
+  "addons": {
+    "server": { "auto_apply_above_stores": 50, "base_fee": 500 },
+    "sla": { "base_fee": 2000 },
+    "cms": { "base_fee": 530 },
+    "data_ingestion": { "percentage": 0.2 },
+    "gift_card": { "per_store_fee": 30, "base_fee": 500 },
+    "app": { "premium": 1080, "pwa": 350, "standard": 350 },
+    "support": { "percentage": 0.1, "base_fee": 2000 }
+  },
+  "setup_fees": {
+    "app": { "pwa": 1000, "premium": 15000, "standard": 5000 },
+    "onboarding": { "months": 3, "rate": 0.33 },
+    "data_ingestion": { "percentage": 0.2, "base": "totalBeforeSupport" }
+  },
+  "country_dial_codes": {
+    "Australia": "+61",
+    "Chile": "+56",
+    "Mexico": "+52"
+  }
+}
